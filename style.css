@@ -1,0 +1,781 @@
+/* =========================================
+   1. ROOT VARIABLES & THEMING
+   ========================================= */
+:root {
+  /* Dark Theme (Default) */
+  --rag-bg: #0f172a;
+  --rag-text: #f8fafc;
+  --rag-text-muted: #94a3b8;
+  --rag-border: rgba(255, 255, 255, 0.1);
+
+  /* Color-Coded Windows (Subtle Dark) */
+  --rag-panel-bg: rgba(30, 41, 59, 0.95);
+  /* Chatbot: Slate Blue */
+  --rag-file-panel-bg: rgba(23, 37, 84, 0.95);
+  /* File List: Dark Blue */
+  --rag-doc-viewer-bg: rgba(15, 60, 70, 0.95);
+  /* Doc Viewer: Darker Blue-Green */
+
+  --rag-header-bg: rgba(255, 255, 255, 0.05);
+
+  --rag-msg-ai-bg: #1e293b;
+  --rag-msg-ai-text: #e2e8f0;
+  --rag-msg-ai-border: #334155;
+
+  --rag-input-bg: #0f172a;
+  --rag-controls-bg: rgba(15, 23, 42, 0.8);
+
+  --rag-accent: #3b82f6;
+  --rag-accent-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+
+  --rag-btn-hover: rgba(255, 255, 255, 0.1);
+  --rag-upload-btn-bg: #334155;
+
+  /* Viewer Specifics */
+  --rag-viewer-content-bg: #ffffff;
+  --rag-viewer-content-text: #0f172a;
+
+  /* Metadata Tags */
+  --rag-tag-bg: rgba(59, 130, 246, 0.2);
+  --rag-tag-text: #60a5fa;
+
+  /* Sources */
+  --rag-source-text-color: #94a3b8;
+}
+
+.rag-light-theme {
+  /* Light Theme Overrides */
+  --rag-bg: #f8fafc;
+  --rag-text: #0f172a;
+  --rag-text-muted: #64748b;
+  --rag-border: rgba(0, 0, 0, 0.1);
+
+  /* Color-Coded Windows (Subtle Light) */
+  --rag-panel-bg: rgba(255, 255, 255, 0.95);
+  /* Chatbot: White */
+  --rag-file-panel-bg: rgba(240, 249, 255, 0.95);
+  /* File List: Light Blue Tint */
+  --rag-doc-viewer-bg: rgba(240, 253, 244, 0.95);
+  /* Doc Viewer: Light Green Tint */
+
+  --rag-header-bg: rgba(0, 0, 0, 0.03);
+
+  --rag-msg-ai-bg: #f1f5f9;
+  --rag-msg-ai-text: #334155;
+  --rag-msg-ai-border: #cbd5e1;
+
+  --rag-input-bg: #ffffff;
+  --rag-controls-bg: rgba(248, 250, 252, 0.9);
+
+  --rag-btn-hover: rgba(0, 0, 0, 0.05);
+  --rag-upload-btn-bg: #e2e8f0;
+
+  --rag-viewer-content-bg: #f8fafc;
+  --rag-viewer-content-text: #334155;
+
+  --rag-tag-bg: rgba(59, 130, 246, 0.1);
+  --rag-tag-text: #2563eb;
+
+  --rag-source-text-color: #64748b;
+}
+
+/* =========================================
+   2. GLOBAL PAGE STYLES
+   ========================================= */
+body {
+  /* Background Image & Branding */
+  background-color: var(--rag-bg);
+  background-image: url('AION-chatbot-icon.png');
+  /* Adjusted path/filename */
+  background-repeat: no-repeat;
+  background-position: 20px 20px;
+  background-size: 60px;
+  position: relative;
+}
+
+/* AION DocRetrieve Compass LABEL */
+body::after {
+  content: "AION DocRetrieve Compass";
+  position: absolute;
+  top: 30px;
+  left: 90px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--rag-text);
+  opacity: 0.15;
+  pointer-events: none;
+  letter-spacing: 2px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body::before {
+  content: "AI-assisted document retrieval and navigation.";
+  position: absolute;
+  top: 60px;
+  /* slightly below the title */
+  left: 90px;
+  font-size: 14px;
+  /* smaller font */
+  font-weight: 400;
+  /* not bold */
+  color: var(--rag-text);
+  opacity: 0.25;
+  /* optional: a bit lighter */
+  pointer-events: none;
+  letter-spacing: 0.5px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+
+
+/* =========================================
+   3. WINDOW STYLES (Color Coded)
+   ========================================= */
+.rag-panel,
+.rag-file-panel,
+.rag-doc-viewer {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--rag-border);
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  color: var(--rag-text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rag-panel {
+  background: var(--rag-panel-bg);
+}
+
+.rag-file-panel {
+  background: var(--rag-file-panel-bg);
+}
+
+.rag-doc-viewer {
+  background: var(--rag-doc-viewer-bg);
+}
+
+/* Collapse States */
+.rag-panel.rag-collapsed,
+.rag-file-panel.rag-collapsed {
+  height: 58px !important;
+  resize: none;
+}
+
+.rag-doc-viewer.rag-collapsed {
+  height: 100px !important;
+  resize: none;
+}
+
+/* Hide internals when collapsed */
+.rag-collapsed .rag-messages,
+.rag-collapsed .rag-controls,
+.rag-collapsed .rag-footer,
+.rag-collapsed .rag-resizer,
+.rag-collapsed .rag-file-list,
+.rag-collapsed .rag-doc-content,
+.rag-collapsed .rag-doc-results {
+  display: none !important;
+}
+
+/* =========================================
+   4. HEADER & CONTROLS
+   ========================================= */
+.rag-header {
+  padding: 12px 16px;
+  background: var(--rag-header-bg);
+  border-bottom: 1px solid var(--rag-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: grab;
+  user-select: none;
+  min-height: 34px;
+}
+
+.rag-header:active {
+  cursor: grabbing;
+}
+
+.rag-title {
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rag-header-actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.rag-btn-icon {
+  background: transparent;
+  border: none;
+  color: var(--rag-text);
+  opacity: 0.7;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.rag-btn-icon:hover {
+  opacity: 1;
+  background: var(--rag-btn-hover);
+}
+
+/* Search Input in Headers */
+.rag-search-input {
+  background: var(--rag-input-bg);
+  border: 1px solid var(--rag-border);
+  color: var(--rag-text);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  /* Fix width overflow */
+  transition: border-color 0.2s;
+}
+
+.rag-search-input:focus {
+  border-color: var(--rag-accent);
+}
+
+/* =========================================
+   5. MAIN CHAT WINDOW (.rag-panel)
+   ========================================= */
+.rag-panel {
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  width: 380px;
+  height: 600px;
+  min-width: 320px;
+  min-height: 60px;
+  z-index: 99998;
+}
+
+.rag-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rag-footer {
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  background: var(--rag-controls-bg);
+  border-top: 1px solid var(--rag-border);
+}
+
+.rag-input {
+  flex: 1;
+  background: var(--rag-input-bg);
+  border: 1px solid var(--rag-border);
+  border-radius: 12px;
+  padding: 10px;
+  color: var(--rag-text);
+  font-family: inherit;
+  font-size: 13px;
+  resize: none;
+  max-height: 100px;
+  outline: none;
+}
+
+.rag-input:focus {
+  border-color: var(--rag-accent);
+}
+
+.rag-send {
+  background: var(--rag-accent-gradient);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.rag-send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.rag-controls {
+  padding: 8px 16px;
+  background: var(--rag-controls-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--rag-text-muted);
+  border-top: 1px solid var(--rag-border);
+}
+
+.rag-upload-btn {
+  background: var(--rag-upload-btn-bg);
+  border: 1px solid var(--rag-border);
+  color: var(--rag-text);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rag-upload-btn:hover {
+  background: var(--rag-btn-hover);
+}
+
+/* =========================================
+   6. CHAT BUBBLES & SOURCES
+   ========================================= */
+.rag-message {
+  display: flex;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.rag-message.user {
+  justify-content: flex-end;
+}
+
+.rag-message.assistant {
+  justify-content: flex-start;
+}
+
+.rag-msg-content {
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+}
+
+.rag-message.user .rag-msg-content {
+  align-items: flex-end;
+}
+
+.rag-message.assistant .rag-msg-content {
+  align-items: flex-start;
+}
+
+.rag-msg-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--rag-text-muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+.rag-bubble {
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  position: relative;
+  word-wrap: break-word;
+  width: 100%;
+  /* Fill the wrapper */
+}
+
+.rag-message.user .rag-bubble {
+  background: var(--rag-accent);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.rag-message.assistant .rag-bubble {
+  background: var(--rag-msg-ai-bg);
+  color: var(--rag-msg-ai-text);
+  border: 1px solid var(--rag-msg-ai-border);
+  border-bottom-left-radius: 4px;
+}
+
+/* Citations - Italized and Smaller (Replaces Sources) */
+.rag-citations {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--rag-border);
+  font-size: 11px;
+  font-style: italic;
+  color: var(--rag-text-muted);
+  line-height: 1.4;
+}
+
+.rag-citation-item {
+  margin-bottom: 2px;
+}
+
+/* Markdown Formatting */
+.rag-content h1 {
+  font-size: 1.2em;
+  margin: 8px 0;
+  border-bottom: 1px solid var(--rag-border);
+  padding-bottom: 4px;
+}
+
+.rag-content h2 {
+  font-size: 1.1em;
+  margin: 8px 0;
+  color: var(--rag-tag-text);
+}
+
+.rag-content p {
+  margin-bottom: 8px;
+}
+
+.rag-content ul,
+.rag-content ol {
+  padding-left: 20px;
+  margin-bottom: 8px;
+}
+
+.rag-content code {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+/* =========================================
+   7. FILE LIST PANEL (.rag-file-panel)
+   ========================================= */
+.rag-file-panel {
+  position: fixed;
+  top: 100px;
+  left: 100px;
+  width: 350px;
+  height: 500px;
+  min-width: 280px;
+  min-height: 150px;
+  z-index: 100000;
+  display: none;
+}
+
+.rag-file-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.rag-file-item {
+  padding: 10px;
+  border-bottom: 1px solid var(--rag-border);
+  border-radius: 8px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rag-file-item:hover {
+  background: var(--rag-btn-hover);
+}
+
+.rag-file-item:last-child {
+  border-bottom: none;
+}
+
+.rag-file-name {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+
+/* Metadata Pill Styles */
+.rag-file-meta {
+  font-size: 11px;
+  color: var(--rag-text-muted);
+  display: flex;
+  gap: 8px;
+}
+
+.rag-file-keys {
+  font-size: 10px;
+  background: var(--rag-tag-bg);
+  color: var(--rag-tag-text);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-top: 6px;
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rag-file-date {
+  font-size: 10px;
+  color: var(--rag-text-muted);
+  opacity: 0.6;
+  text-align: right;
+  margin-top: 2px;
+}
+
+/* =========================================
+   8. DOCUMENT VIEWER (.rag-doc-viewer)
+   ========================================= */
+.rag-doc-viewer {
+  position: fixed;
+  width: 500px;
+  height: 600px;
+  min-width: 300px;
+  min-height: 200px;
+  z-index: 100001;
+  display: flex;
+  flex-direction: column;
+}
+
+.rag-doc-search-row {
+  padding-top: 8px;
+}
+
+.rag-doc-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background: var(--rag-viewer-content-bg);
+  color: var(--rag-viewer-content-text);
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.6;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.rag-doc-results {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--rag-doc-viewer-bg);
+  border-top: 1px solid var(--rag-border);
+}
+
+/* =========================================
+   9. MISC (Launcher, Resizer, Animation)
+   ========================================= */
+.rag-launcher {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 72px;
+  /* Increased size */
+  height: 72px;
+  border-radius: 50%;
+  border: 8px solid rgba(255, 255, 255, 0.25);
+  /* Lighter border */
+  cursor: pointer;
+  background: var(--rag-accent-gradient);
+  /* 3D Effect using multiple shadows */
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.1),
+    0 10px 25px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Bouncy transition */
+}
+
+.rag-launcher:hover {
+  transform: scale(1.15) rotate(5deg);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.2),
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    inset 0 2px 6px rgba(255, 255, 255, 0.5);
+}
+
+.rag-resizer {
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, var(--rag-border) 50%);
+  z-index: 20;
+}
+
+.rag-typing {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--rag-msg-ai-bg);
+  border-radius: 18px;
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--rag-msg-ai-border);
+  width: fit-content;
+}
+
+.rag-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--rag-text-muted);
+  border-radius: 50%;
+  animation: rag-bounce 1.4s infinite ease-in-out both;
+}
+
+.rag-dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.rag-dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes rag-bounce {
+
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+  }
+
+  40% {
+    transform: scale(1);
+  }
+}
+
+/* Container for the action buttons */
+.rag-msg-actions {
+  margin-top: 4px;
+  display: flex;
+  gap: 4px;
+}
+
+/* Make the icons look like bare icons (no white background) */
+.rag-action-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  cursor: pointer;
+  font-size: 16px;
+  /* size of the emoji icon */
+  line-height: 1;
+}
+
+/* Optional: subtle hover effect */
+.rag-action-btn:hover {
+  opacity: 0.8;
+}
+
+
+/* make both action icons match the assistant text color */
+.rag-message.assistant .rag-action-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0 4px 0 0;
+  box-shadow: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--rag-msg-ai-text);
+  /* uses dark text in light theme, light text in dark theme */
+}
+
+/* optional: subtle hover */
+.rag-message.assistant .rag-action-btn:hover {
+  opacity: 0.8;
+}
+
+/* Search Highlighting */
+.rag-highlight {
+  background-color: #fde047;
+  /* Yellow-400 */
+  color: #000;
+  border-radius: 2px;
+}
+
+.rag-highlight.active {
+  background-color: #f97316;
+  /* Orange-500 */
+  color: #fff;
+  outline: 2px solid #c2410c;
+}
+
+/* Rendered Markdown Styles */
+.rag-doc-content h1 {
+  font-size: 1.8em;
+  margin-bottom: 0.5em;
+  border-bottom: 1px solid var(--rag-border);
+  padding-bottom: 5px;
+  color: var(--rag-accent);
+}
+
+.rag-doc-content h2 {
+  font-size: 1.4em;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  color: var(--rag-text);
+}
+
+.rag-doc-content h3 {
+  font-size: 1.1em;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  font-weight: bold;
+}
+
+.rag-doc-content p {
+  margin-bottom: 1em;
+  line-height: 1.6;
+}
+
+.rag-doc-content ul {
+  padding-left: 20px;
+  margin-bottom: 1em;
+}
+
+.rag-doc-content li {
+  margin-bottom: 5px;
+}
+
+.rag-doc-content strong {
+  color: var(--rag-accent);
+}
+
+.rag-doc-content em {
+  font-style: italic;
+  opacity: 0.9;
+}
+
+.rag-doc-content code {
+  background: rgba(128, 128, 128, 0.2);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-family: monospace;
+}
